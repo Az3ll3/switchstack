@@ -1,4 +1,4 @@
-# 🔀 Switching Lab 03 — Access Link vs Trunk
+# 🔀 Switching L3: Access Link vs Trunk
 
 > enterprise switching lab focused on inter-switch connectivity, access links, trunking, VLAN propagation, and 802.1Q.
 
@@ -176,8 +176,6 @@ Discuss:
 
 ---
 
-### Lab Status
+## Focus
 
-**Status:** 🟢 Completed
-**Track:** CCNP Enterprise / Switching
-**Focus:** Access Links • Trunking • 802.1Q • VLAN Extension • Inter-Switch Connectivity
+> Access Links • Trunking • 802.1Q • VLAN Extension • Inter-Switch Connectivity

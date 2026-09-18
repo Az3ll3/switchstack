@@ -209,8 +209,6 @@ show interfaces status
 
 ---
 
-### Lab Status
+### Focus
 
-**Status:** 🟢 Completed  
-**Track:** CCNP ENCOR / Switching  
-**Focus:** VLANs • SVI • Management • Access Ports • SSH • Verification
+> VLANs • SVI • Management • Access Ports • SSH • Verification

@@ -201,8 +201,6 @@ Explain:
 
 ---
 
-### Lab Status
+### Focus
 
-**Status:** 🟢 Completed
-**Track:** CCNP ENCOR / Switching
-**Focus:** VLANs • Segmentation • Access Ports • Broadcast Domains • MAC Learning • 802.1Q
+> VLANs • Segmentation • Access Ports • Broadcast Domains • MAC Learning • 802.1Q
