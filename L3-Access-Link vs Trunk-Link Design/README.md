@@ -1,6 +1,10 @@
 # 🔀 Switching L3: Access Link vs Trunk
 
-> enterprise switching lab focused on inter-switch connectivity, access links, trunking, VLAN propagation, and 802.1Q.
+> enterprise switching lab focused on inter-switch connectivity, access links, trunking, VLAN propagation, and 802.1Q
+
+## 🧩SKILLS
+
+> Access Links • Trunking • 802.1Q • VLAN Extension • Inter-Switch Connectivity
 
 ---
 
@@ -147,7 +151,7 @@ show cdp neighbors
 
 ---
 
-## 🎯 Lab Objectives
+## Lab Objectives
 
 * [x] Configure an inter-switch access link
 * [x] Place the link in VLAN 10
@@ -160,7 +164,7 @@ show cdp neighbors
 
 ---
 
-## 🧠 6. Lab Notes
+## 6. Lab Notes
 
 Answer:
 
@@ -175,7 +179,3 @@ Discuss:
 * Avoiding future redesign of the inter-switch connection
 
 ---
-
-## Focus
-
-> Access Links • Trunking • 802.1Q • VLAN Extension • Inter-Switch Connectivity

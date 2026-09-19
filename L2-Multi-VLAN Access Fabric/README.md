@@ -2,6 +2,9 @@
 
 > enterprise switching lab focused on VLAN segmentation, access ports, broadcast domains, MAC address learning, and 802.1Q tagging behavior.
 
+## 🧩Skills
+
+> VLANs • Segmentation • Access Ports • Broadcast Domains • MAC Learning • 802.1Q
 ---
 
 ## 🗺️ Lab Topology
@@ -200,7 +203,3 @@ Explain:
 * Why end hosts do not see an 802.1Q tag when connected through an access port.
 
 ---
-
-### Focus
-
-> VLANs • Segmentation • Access Ports • Broadcast Domains • MAC Learning • 802.1Q

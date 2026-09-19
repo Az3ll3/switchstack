@@ -2,6 +2,10 @@
 
 > enterprise switching lab focused on switch initialization, VLANs, management SVI, access ports, and basic SSH configuration.
 
+## Focus
+
+> VLANs • SVI • Management • Access Ports • SSH • Verification
+
 ---
 
 ## 🗺️ Lab Topology
@@ -208,7 +212,3 @@ show interfaces status
 ```
 
 ---
-
-### Focus
-
-> VLANs • SVI • Management • Access Ports • SSH • Verification
