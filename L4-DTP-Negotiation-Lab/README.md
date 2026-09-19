@@ -40,7 +40,7 @@ Repeat the configuration with the required DTP mode for each round.
 ### SW1 & SW2: Hardened Production Standard
 
 ```cisco
-configure terminal
+cont t
 interface fastEthernet 0/24
 switchport trunk encapsulation dot1q
 switchport mode trunk

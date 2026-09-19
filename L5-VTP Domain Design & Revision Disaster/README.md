@@ -4,7 +4,7 @@
 
 ## 🧩Skills
 
-> VTP • VTP Server/Client/Transparent • VLAN Propagation • VTP Revision Numbers • 802.1Q • Static Trunking • DTP Independence • VLAN Database Management • VTP Disaster Recovery • Switch Verification*
+> VTP • VTP Server/Client/Transparent • VLAN Propagation • VTP Revision Numbers • 802.1Q • Static Trunking • DTP Independence • VLAN Database Management • VTP Disaster Recovery • Switch Verification
 
 ---
 
