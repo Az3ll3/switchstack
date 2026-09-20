@@ -1,181 +1,103 @@
-# 🔀 Switching L3: Access Link vs Trunk
+# Switching L3: Access Link vs Trunk on an Inter-Switch Link
 
-> enterprise switching lab focused on inter-switch connectivity, access links, trunking, VLAN propagation, and 802.1Q
+> Connected two switches first as a VLAN-10 access link, then as an 802.1Q trunk, and proved a working access link still blocks future VLAN growth.
 
-## 🧩SKILLS
+## Skills
 
-> Access Links • Trunking • 802.1Q • VLAN Extension • Inter-Switch Connectivity
+> `Access Links` • `802.1Q Trunks` • `Allowed VLANs` • `VLAN Extension` • `Inter-Switch Design` • `Cisco IOS Verification`
 
----
-
-## 🗺️ Lab Topology
+## Topology
 
 ![Lab Topology](./LAB-TOPOLOGY.png)
 
----
+## Design / Addressing
 
-## 📋 IP Addressing Plan
+| Device | Switch | VLAN | Address |
+| ------ | ------ | ---: | ------- |
+| PC1 | SW1 | 10 | `192.168.20.13/24` |
+| PC2 | SW1 | 10 | `192.168.20.14/24` |
+| PC3 | SW2 | 10 | `192.168.20.15/24` |
+| PC4 | SW2 | 10 | `192.168.20.16/24` |
 
-| Device | Interface | VLAN | IP Address         | Purpose  |
-| ------ | --------- | ---: | -----------------  | -------- |
-| PC1    | NIC       |   10 | `192.168.20.13/24` | SW1 Host |
-| PC2    | NIC       |   10 | `192.168.20.14/24` | SW1 Host |
-| PC3    | NIC       |   10 | `192.168.20.15/24` | SW2 Host |
-| PC4    | NIC       |   10 | `192.168.20.16/24` | SW2 Host |
+| VLAN | Name | Role |
+| ---: | ---- | ---- |
+| 10 | `USERS_A` | Live hosts on both switches |
+| 20 | `USERS_B` | Growth test. Must exist on both ends of a trunk |
 
-**Network:** `192.168.20.0/24`
+## What I Demonstrated
 
----
+* Built a working inter-switch access link in VLAN 10 and proved host reachability
+* Converted the same physical link to an 802.1Q trunk without breaking VLAN 10
+* Restricted the trunk with `allowed vlan`
+* Showed VLAN 20 cannot ride an access link that is locked to VLAN 10
+* Explained why production still uses trunks when only one VLAN exists today
 
-## 🏷️ VLAN Plan
+## Configuration (by role)
 
-| VLAN ID | VLAN Name | Purpose                    |
-| ------: | --------- | -------------------------- |
-|      10 | `USERS_A` | Hosts on SW1 and SW2       |
-|      20 | `USERS_B` | Future VLAN extension test |
-
----
-
-## 1. Configure the Inter-Switch Link as an Access Link
-
-Configure Fa0/24 on both SW1 and SW2 as an access port in VLAN 10.
+### SW1 & SW2: access-link phase
 
 ```cisco
 configure terminal
-
 vlan 10
  name USERS_A
-
 interface fastEthernet 0/24
  switchport mode access
  switchport access vlan 10
-
 end
 ```
 
-Repeat the configuration on both switches.
-
----
-
-## 🔌 2. Test Access-Link Connectivity
-
-Test connectivity between hosts connected to the two switches.
-
-```text
-PC1 ↔ PC3
-PC1 ↔ PC4
-PC2 ↔ PC3
-PC2 ↔ PC4
-```
-
-Expected:
-
-```text
-Connectivity: ✅
-```
-
-Because the inter-switch link is an access link in VLAN 10, it carries only VLAN 10 traffic.
-
----
-
-## 🔄 3. Convert the Link to a Trunk
-
-Configure Fa0/24 on both switches as an 802.1Q trunk and allow only VLAN 10.
+### SW1 & SW2: trunk phase
 
 ```cisco
 configure terminal
-
 interface fastEthernet 0/24
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10
-
 end
 write memory
 ```
 
----
+## Verification
 
-## 🧪 4. Re-Test Connectivity
-
-Test the same hosts again:
-
-```text
-PC1 ↔ PC3
-PC1 ↔ PC4
-PC2 ↔ PC3
-PC2 ↔ PC4
+```cisco
+show interfaces fa0/24 switchport
+show interfaces trunk
+show cdp neighbors
 ```
 
 Expected:
 
 ```text
-VLAN 10
-SW1 ═══ TRUNK ═══ SW2
+Access phase: Operational Mode = static access, Access VLAN 10
+              PC1/PC2 ↔ PC3/PC4  → success (VLAN 10 only)
 
-Connectivity: ✅
+Trunk phase:  Operational Mode = trunk, Allowed = 10
+              PC1/PC2 ↔ PC3/PC4  → still success
 ```
 
-VLAN 10 continues to work because it is explicitly allowed on the trunk.
+## Fault / Scenario
 
----
+**Inject:** create VLAN 20 on SW1 only, keep Fa0/24 as access VLAN 10 (or trunk with `allowed vlan 10` only)
 
-## 🧩 5. VLAN Extension Test
+**Observe:** VLAN 20 has nowhere to go. An access link carries one VLAN; a trunk only carries what exists *and* is allowed on both sides
 
-Create VLAN 20 on only one switch.
+**Fix:** convert to trunk, create VLAN 20 on both switches, then add `20` to `allowed vlan`.
 
-```cisco
-configure terminal
+```mermaid
+flowchart LR
+    subgraph ACCESS["Access link"]
+        A1["VLAN 10 only"]
+    end
+    subgraph TRUNK["802.1Q trunk"]
+        T1["VLAN 10 tagged"]
+        T2["VLAN 20 tagged<br/>if allowed + exists"]
+    end
 
-vlan 20
- name USERS_B
-
-end
+    style ACCESS fill:#FFD54F,stroke:#F57F17,color:#000
+    style TRUNK fill:#81C784,stroke:#2E7D32,color:#000
 ```
 
-First test VLAN 20 while the SW1-SW2 link is configured as an access link.
+## Takeaway
 
-VLAN 20 cannot be extended across an access link configured for VLAN 10.
-
-After converting the link to a trunk, VLAN 20 can be carried across the link only when it exists on both switches and is permitted on the trunk.
-
----
-
-## 🔎 Key Verification Commands
-
-```cisco
-show interfaces trunk
-show interfaces fa0/24 switchport
-show cdp neighbors
-```
-
----
-
-## Lab Objectives
-
-* [x] Configure an inter-switch access link
-* [x] Place the link in VLAN 10
-* [x] Test cross-switch VLAN 10 connectivity
-* [x] Convert the link to an 802.1Q trunk
-* [x] Allow only VLAN 10 on the trunk
-* [x] Re-test VLAN 10 connectivity
-* [x] Demonstrate VLAN extension limitations of access links
-* [x] Understand why trunks are used for future VLAN growth
-
----
-
-## 6. Lab Notes
-
-Answer:
-
-> **If only one VLAN exists today, why would I still choose a trunk?**
-
-Discuss:
-
-* Future VLAN expansion
-* Voice VLAN requirements
-* Multiple VLANs across the same physical link
-* Standard enterprise network design
-* Avoiding future redesign of the inter-switch connection
-
----
+If only one VLAN exists today, a trunk is still the right inter-switch choice: voice, users, and management will share that cable later. I prune with `allowed vlan` so the trunk only carries the VLANs the design needs.
