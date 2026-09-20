@@ -1,278 +1,137 @@
-# 🔄 Switching L5: VTP Operations & Revision Disaster
+# Switching L5: VTP Roles & Revision-Number Disaster
 
-> enterprise switching lab focused on VTP server/client/transparent modes, VLAN propagation, revision numbers, and the classic VTP revision-number disaster scenario.
+> Built a VTP domain (server / client / transparent), proved VLAN ads follow role rules, then showed a high-revision spare switch wiping the VLAN database.
 
-## 🧩Skills
+## Skills
 
-> VTP • VTP Server/Client/Transparent • VLAN Propagation • VTP Revision Numbers • 802.1Q • Static Trunking • DTP Independence • VLAN Database Management • VTP Disaster Recovery • Switch Verification
+> `VTP Server / Client / Transparent` • `Configuration Revision` • `VLAN Propagation` • `Static Trunks` • `VLAN Database Recovery` • `Cisco IOS Verification`
 
----
-
-## Lab Topology
+## Topology
 
 ![Lab Topology](./LAB-TOPOLOGY.png)
 
----
+| Setting | Value |
+| ------- | ----- |
+| Domain | `SWITCHSTACK` |
+| Password | `cisco123` (lab only) |
+| Version | `2` |
+| Management VLAN | `10` |
 
-## IP / VTP Addressing
+## Design / Addressing
 
-| Device | VTP Mode    |
-| ------ | ----------- |
-| SW1    | Server      |
-| SW2    | Client      |
-| SW3    | Transparent |
+| Device | VTP mode | What it does |
+| ------ | -------- | ------------ |
+| SW1 | Server | Owns VLAN creates, revision goes up |
+| SW2 | Client | Learns VLANs, cannot create locally |
+| SW3 | Transparent | Forwards VTP ads, keeps its own VLAN DB |
 
-**VTP Domain:** `SWITCHSTACK`
-**VTP Password:** `cisco123`
-**VTP Version:** `2`
-**Management VLAN:** `10`
+## What I Demonstrated
 
----
+* Assigned each switch a deliberate VTP role
+* Created VLANs on the server only and watched the client learn them
+* Proved transparent does **not** insert those VLANs into its local database
+* Tracked `Configuration Revision` after every VLAN change
+* Simulated the classic insert-a-spare-switch disaster. The trigger is the **configuration revision**.
 
-## 🎯 Lab Objectives
+## Configuration (by role)
 
-* Configured SW1 as a VTP Server.
-* Configured SW2 as a VTP Client.
-* Configured SW3 as a VTP Transparent switch.
-* Built a chain using static 802.1Q trunks.
-* Created VLANs on the VTP Server.
-* Verified VLAN propagation to the VTP Client.
-* Verified that VLANs are not automatically created in the Transparent switch's local database.
-* Tracked VTP configuration revision numbers.
-* Simulated a VTP revision-number disaster.
-* Understand why a higher revision number can overwrite the VLAN database.
+### All: domain
 
----
-
-## Configuration
-
-## Common configs
-
-```bash
+```cisco
 configure terminal
-
 vtp domain SWITCHSTACK
 vtp password cisco123
 vtp version 2
 ```
 
-## SW1: VTP Server
+### SW1: Server
 
-```bash
-vtp mode SERVER
-
+```cisco
+vtp mode server
 vlan 10
  name MANAGEMENT
-
 interface fastEthernet 0/24
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport nonegotiate
-
 end
 ```
 
----
+### SW2: Client
 
-## SW2: VTP Client
-
-```bash
+```cisco
 vtp mode client
-
 interface fastEthernet 0/23
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport nonegotiate
-
 interface fastEthernet 0/24
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport nonegotiate
-
 end
 ```
 
----
+### SW3: Transparent
 
-## SW3: VTP Transparent
-
-```bash
-vtp mode TRANSPARENT
-
+```cisco
+vtp mode transparent
 interface fastEthernet 0/23
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport nonegotiate
-
 end
 ```
 
----
+### SW1: VLAN creates (server only)
 
-## Lab Tasks
-
-### 1. Build the VTP Domain
-
-Connect:
-
-```text
-SW1 (Server) ─── SW2 (Client) ─── SW3 (Transparent)
-```
-
-Use static trunks on all inter-switch links.
-
----
-
-### 2. Create VLANs on SW1
-
-On **SW1 only**, create:
-
-```bash
+```cisco
 vlan 20
 vlan 30
 vlan 40
 vlan 50
 ```
 
-Verify that:
+## Verification
 
-* SW1 contains VLANs `10,20,30,40,50`
-* SW2 automatically learns VLANs `20,30,40,50`
-* SW3 does **not** automatically add these VLANs to its local VLAN database
-
----
-
-### 3. Track VTP Revision Numbers
-
-After every VLAN database change, record:
-
-```bash
+```cisco
 show vtp status
-```
-
-Pay attention to:
-
-```text
-Configuration Revision
-```
-
----
-
-### 4. Verify VLAN Databases
-
-Run:
-
-```bash
 show vlan brief
-```
-
-Compare the VLAN databases on all three switches.
-
-* Which VLANs exist on SW1?
-* Which VLANs exist on SW2?
-* Which VLANs exist on SW3?
-* Why does Transparent mode behave differently?
-
----
-
-## 🔍 Verification Commands
-
-### VTP Status
-
-```bash
-show vtp status
-```
-
-Check:
-
-* VTP domain
-* VTP mode
-* VTP version
-* Configuration revision
-* Number of existing VLANs
-
-### VLAN Database
-
-```bash
-show vlan brief
-```
-
-### Trunk Status
-
-```bash
 show interfaces trunk
 ```
 
----
-
-##  VTP DISASTER SCENARIO
-
-Use a **spare switch** as the rogue VTP client.
-
-The objective is to demonstrate why the VTP configuration revision number matters.
-
-### Scenario
-
-1. Prepare the spare switch.
-2. Configure the same:
-
-   * VTP domain
-   * VTP password
-   * VTP version
-   * VTP client mode
-3. Give the spare switch a **higher VTP revision number**.
-4. Ensure its VLAN database is empty.
-5. Connect it to the existing VTP domain.
-
-### Observe
-
-Once the rogue switch joins the domain, observe the VLAN database on the legitimate switches.
-
-Check:
-
-```bash
-show vtp status
-show vlan brief
-```
-
----
-
-## 🧠 Why the Disaster Happens
-
-VTP uses the **configuration revision number** to determine which VLAN database information is newer.
-
-The important sequence is:
+Expected after VLAN creates on SW1:
 
 ```text
-Rogue Switch
-     │
-     │ Higher Revision Number
-     ▼
-Existing VTP Domain
-     │
-     │ VLAN information considered newer
-     ▼
-VLAN Database Updated
+SW1: VLANs 10,20,30,40,50  | mode server  | revision increased
+SW2: VLANs 10,20,30,40,50  | mode client  | same revision as SW1
+SW3: VLAN 10 local only    | transparent  | does not auto-learn 20-50
 ```
 
----
+## Fault / Scenario
 
-## 🧩 Key Concepts Demonstrated
+**Inject:** spare switch, same domain + password + version, **client** mode, **empty** VLAN DB, **higher** configuration revision. Then plug it in.  
 
-```text
-VTP Server
-    │
-    │ VLAN advertisements
-    ▼
-VTP Client
-    │
-    │ VTP advertisements forwarded
-    ▼
-VTP Transparent
+**Observe:** SW1/SW2 treat that database as newer and overwrite. VLANs 20-50 can vanish even though the spare had fewer VLANs.  
+
+**Fix:** isolate the rogue, restore VLANs from the server (or a known-good backup), and check `show vtp status` before inserting any spare. Reset revision by changing domain in the lab, or use transparent plus a documented process in production.
+
+```mermaid
+flowchart TD
+    R["Rogue client
+    empty VLAN DB
+    HIGH revision"]
+    D["Live VTP domain"]
+    W["VLAN database
+    overwritten"]
+
+    R -->|"newer revision wins"| D --> W
+
+    style R fill:#FF8A80,stroke:#C62828,color:#000
+    style W fill:#FFD54F,stroke:#F57F17,color:#000
+    style D fill:#4FC3F7,stroke:#0277BD,color:#000
 ```
 
-### Core takeaway
+## Takeaway
 
-> **VTP revision number represents the version of the VLAN database, not the number of VLANs.**
-
----
+VTP revision is the version of the VLAN database. An empty high-revision switch can delete production VLANs in seconds. I treat VTP as dangerous by default: static trunks, known roles, and I check `show vtp status` before introducing a spare.
