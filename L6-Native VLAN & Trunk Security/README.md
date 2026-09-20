@@ -1,61 +1,48 @@
-# 🛡️ Switching L6: Native VLAN & Trunk Security
+# Switching L6: Native VLAN Mismatch & Trunk Hardening
 
-> enterprise switching lab focused on 802.1Q native VLAN behavior, tagged vs untagged trunk traffic, native VLAN mismatches, and trunk security.
+> Built a pruned 802.1Q trunk with a dedicated native VLAN, injected a native-VLAN mismatch, caught the CDP warning, and restored a secure trunk.
 
----
+## Skills
 
-## 🧩 Skills
+> `802.1Q Native VLAN` • `Tagged vs Untagged` • `NATIVE_VLAN_MISMATCH` • `Allowed VLANs` • `nonegotiate` • `Trunk Security`
 
-> `802.1Q` • `Native VLAN` • `Tagged vs Untagged Traffic` • `Native VLAN Mismatch` • `VLAN Hopping` • `Trunk Security` • `Allowed VLANs` • `switchport nonegotiate` • `Cisco IOS` • `Switchport Verification`
+## Topology
 
----
+![Lab Topology](./LAB-TOPOLOGY.png)
 
-## Lab Topology
+## Design / Addressing
 
-![Lab Topology](LAB-TOPOLOGY.png)
+| Device | Native VLAN | Allowed on trunk |
+| ------ | ----------: | ---------------- |
+| SW1 | `99` | `10, 20, 99` |
+| SW2 | `99` → `100` (fault) | `10, 20, 99` |
 
----
+| VLAN | Name | Role |
+| ---: | ---- | ---- |
+| 10 | `MANAGEMENT` | Tagged data |
+| 20 | `USERS` | Tagged data |
+| 99 | `UNTAGGED-NATIVE` | Untagged on the trunk. No user ports. |
 
-## IP / VLAN Addressing
+## What I Demonstrated
 
-| **Device** | **Native VLAN** | **Data VLANs on Trunk** |
-| ---------- | --------------: | ----------------------- |
-| SW1        |            `99` | `10, 20, 99`            |
-| SW2        |    `99` → `100` | `10, 20, 99`            |
+* Moved native off VLAN 1 onto a dedicated parking VLAN
+* Disabled DTP and pruned the allowed list
+* Proved data VLANs are tagged; native VLAN frames are not
+* Injected a mismatch and captured `%CDP-4-NATIVE_VLAN_MISMATCH`
+* Restored native `99` on both ends and re-verified the trunk
 
-> SW2 is intentionally changed to native VLAN `100` during the fault-injection phase.
+## Configuration (by role)
 
----
+### Common Trunk Configuration
 
-## Lab Objectives
-
-* Configure VLAN `99` as the native VLAN
-* Verify VLAN 10 connectivity across the trunk
-* Understand tagged vs. untagged 802.1Q traffic
-* Create a native VLAN, observe the mismatch, and verify the CDP warning
-* Understand the security implications of native VLANs
-* Restore and verify the correct configuration
-
----
-
-## Configuration
-
-### SW1 & SW2: Common Trunk Configuration
-
-```bash
+```cisco
 configure terminal
-
 vlan 10
  name MANAGEMENT
- exit
-
 vlan 20
  name USERS
- exit
-
 vlan 99
  name NATIVE_PARKING
- exit
 
 interface fastEthernet 0/24
  switchport trunk encapsulation dot1q
@@ -63,145 +50,74 @@ interface fastEthernet 0/24
  switchport nonegotiate
  switchport trunk native vlan 99
  switchport trunk allowed vlan 10,20,99
-
 end
 write memory
 ```
 
-> Both switches now use VLAN `99` as the native VLAN, while VLANs `10, 20, 99` are allowed across the trunk.
+### SW2: mismatch inject
 
-### SW2: Inject Native VLAN Mismatch ⚠️
-
-Keep SW1 on native VLAN `99`.
-
-```bash
+```cisco
 configure terminal
-
 interface fastEthernet 0/24
  switchport trunk native vlan 100
-
 end
+```
+
+## Verification
+
+```cisco
+show interfaces fa0/24 trunk
+show interfaces fa0/24 switchport
+show logging | include NATIVE
 ```
 
 Expected:
 
 ```text
-%CDP-4-NATIVE_VLAN_MISMATCH
+Healthy: Native VLAN 99 both sides | Allowed 10,20,99 | Negotiation Disabled
+
+Mismatch: %CDP-4-NATIVE_VLAN_MISMATCH
+          Untagged traffic broken / misclassified
+          Tagged VLAN 10/20 still tagged as 10/20
 ```
 
----
+## Fault / Scenario
 
-## 3. Understand Tagged vs. Untagged Traffic
-
-```mermaid
-flowchart TB
-
-    V10["VLAN 10 Device"]
-    V20["VLAN 20 Device"]
-    V99["VLAN 99 Device<br>(Native VLAN)"]
-
-    F10["Ethernet Frame<br>+ VLAN Tag 10"]
-    F20["Ethernet Frame<br>+ VLAN Tag 20"]
-    F99["Ethernet Frame<br>No VLAN Tag"]
-
-    V10 --> F10
-    V20 --> F20
-    V99 --> F99
-
-    F10 --> T["802.1Q Trunk"]
-    F20 --> T
-    F99 --> T
-
-    style F10 fill:#4FC3F7,stroke:#0277BD,color:#000
-    style F20 fill:#81C784,stroke:#2E7D32,color:#000
-    style F99 fill:#FFD54F,stroke:#F57F17,stroke-width:4px,color:#000
-```
-
-**Key idea:** Data VLAN traffic is normally tagged. Traffic belonging to the native VLAN crosses the trunk without an 802.1Q tag.
-
----
-
-## 4. Understand the Native VLAN Mismatch
+**Inject:** SW1 native `99`, SW2 native `100`.  
+**Observe:** CDP flags the mismatch. Untagged frames are claimed by different VLANs on each side. That is the hopping risk. Tagged VLAN 10 stays VLAN 10.  
+**Fix:** set SW2 back to native VLAN 99; confirm logs clear and `show interfaces trunk` matches.
 
 ```mermaid
 flowchart LR
-
-    subgraph SW1["Switch 1"]
-        P1["Fa0/3<br/>Native VLAN 99"]
+    subgraph SW1["SW1"]
+        N1["Native 99
+        untagged"]
     end
-
-    subgraph SW2["Switch 2"]
-        P2["Fa0/3<br/>Native VLAN 100"]
+    subgraph SW2["SW2"]
+        N2["Native 100
+        untagged"]
     end
+    X["MISMATCH
+    untagged path broken"]
 
-    T["802.1Q Trunk"]
-    X["NATIVE VLAN MISMATCH"]
-    C["Communication Broken for Untagged Traffic"]
+    N1 --- X --- N2
 
-    P1 <-->|"Untagged traffic affected"| T
-    P2 <-->|"Untagged traffic affected"| T
-
-    P1 -.-> X
-    P2 -.-> X
-    T -.-> C
-
-    style P1 fill:#4FC3F7,color:#000,stroke:#0277BD,stroke-width:2px
-    style P2 fill:#FF8A80,color:#000,stroke:#C62828,stroke-width:2px
-    style T fill:#E0E0E0,color:#000,stroke:#d32f2f,stroke-width:2px,stroke-dasharray: 5 5
-    style X fill:#FFD54F,color:#000,stroke:#F57F17,stroke-width:3px
-    style C fill:#ffebee,color:#000,stroke:#d32f2f,stroke-width:3px
+    style N1 fill:#4FC3F7,stroke:#0277BD,color:#000
+    style N2 fill:#FF8A80,stroke:#C62828,color:#000
+    style X fill:#FFD54F,stroke:#F57F17,color:#000
 ```
-
-> A native VLAN mismatch affects untagged traffic. Tagged VLAN 10 frames remain VLAN 10; they are not converted into the native VLAN.
-
-This is why the native VLAN must match on both ends of the trunk.
-
----
-
-## 🔎 Verification Commands
-
-```bash
-show interfaces fa0/24 trunk
-```
-
-```bash
-show interfaces fa0/24 switchport
-```
-
-```bash
-show logging | include NATIVE
-```
-
-After fixing SW2:
-
-```bash
-configure terminal
-interface fastEthernet 0/24
- switchport trunk native vlan 99
-end
-write memory
-```
-
----
-
-## 🧩 Key Concepts Demonstrated
 
 ```mermaid
 flowchart TD
-    A["802.1Q Trunk"]
+    T["802.1Q trunk"]
+    T --> G["Tagged → VLAN 10 / 20"]
+    T --> U["Untagged → native 99"]
 
-    A --> B["Tagged"]
-    A --> C["Untagged"]
-
-    B --> D["VLAN 10"]
-    B --> E["VLAN 20"]
-
-    C --> F["Native VLAN 99"]
-
-    style A fill:#1976d2,color:#fff,stroke:#0d47a1
-    style B fill:#42a5f5,color:#fff
-    style C fill:#ffb74d,color:#000
-   
+    style T fill:#1976d2,color:#fff,stroke:#0d47a1
+    style G fill:#42a5f5,color:#000
+    style U fill:#ffb74d,color:#000
 ```
 
-> **Native VLAN security:** Use a dedicated native VLAN that is not assigned to normal end hosts, keep the native VLAN consistent on both trunk ends, and restrict the VLANs allowed across the trunk. This reduces exposure to unintended untagged traffic and VLAN-hopping techniques.
+## Takeaway
+
+Native VLAN must match on both trunk ends. I park native on an unused VLAN and turn DTP off so untagged traffic stays on the parking VLAN.
