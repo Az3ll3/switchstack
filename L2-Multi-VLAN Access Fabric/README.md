@@ -1,71 +1,60 @@
-#  Switching L2: VLAN Segmentation & Broadcast Domains
+# Switching L2: VLAN Segmentation & Broadcast Isolation
 
-> enterprise switching lab focused on VLAN segmentation, access ports, broadcast domains, MAC address learning, and 802.1Q tagging behavior.
+> Segmented six hosts into three VLANs on one switch, proved same-VLAN traffic works, and proved inter-VLAN traffic fails without a router.
 
-## 🧩Skills
+## Skills
 
-> VLANs • Segmentation • Access Ports • Broadcast Domains • MAC Learning • 802.1Q
----
+> `VLANs` • `Access Ports` • `Broadcast Domains` • `MAC Learning` • `802.1Q Access Behavior` • `Cisco IOS Verification`
 
-## 🗺️ Lab Topology
+## Topology
 
 ![Lab Topology](./LAB-TOPOLOGY.png)
 
----
+## Design / Addressing
 
-## IP Addressing Plan
+| Device | VLAN | Address | Pair |
+| ------ | ---: | ------- | ---- |
+| PC1 | 10 | `192.168.10.1/24` | with PC4 |
+| PC4 | 10 | `192.168.10.2/24` | with PC1 |
+| PC2 | 20 | `192.168.10.3/24` | with PC5 |
+| PC5 | 20 | `192.168.10.4/24` | with PC2 |
+| PC3 | 30 | `192.168.10.5/24` | with PC6 |
+| PC6 | 30 | `192.168.10.6/24` | with PC3 |
 
-| Device | Interface | VLAN | IP Address        |
-| ------ | --------- | ---: | ----------------- |
-| PC1    | NIC       |   10 | `192.168.10.1/24` |
-| PC4    | NIC       |   10 | `192.168.10.2/24` |
-| PC2    | NIC       |   20 | `192.168.10.3/24` |
-| PC5    | NIC       |   20 | `192.168.10.4/24` |
-| PC3    | NIC       |   30 | `192.168.10.5/24` |
-| PC6    | NIC       |   30 | `192.168.10.6/24` |
+| VLAN | Name | Ports |
+| ---: | ---- | ----- |
+| 10 | `USERS_A` | Fa0/1, Fa0/4 |
+| 20 | `USERS_B` | Fa0/2, Fa0/5 |
+| 30 | `USERS_C` | Fa0/3, Fa0/6 |
 
-**Network:** `192.168.10.0/24`
+## What I Demonstrated
 
----
+* Built three named VLANs and pinned access ports to them
+* Proved PC1 can reach PC4 (same VLAN) at Layer 2
+* Proved PC1 cannot reach PC2 (different VLAN) with no L3 gateway
+* Showed a VLAN 10 broadcast stays inside VLAN 10
+* Verified MAC learning is per-VLAN
 
-## 🏷️ VLAN Plan
+## Configuration (by role)
 
-| VLAN ID | VLAN Name | Purpose   |
-| ------: | --------- | --------- |
-|      10 | `USERS_A` | PC1 + PC4 |
-|      20 | `USERS_B` | PC2 + PC5 |
-|      30 | `USERS_C` | PC3 + PC6 |
-
----
-
-## 1. Create VLANs
+### SW1: VLANs
 
 ```cisco
-enable
 configure terminal
-
 vlan 10
  name USERS_A
-
 vlan 20
  name USERS_B
-
 vlan 30
  name USERS_C
-
 end
 write memory
 ```
 
----
-
-## 2. Assign Access Ports
-
-Assign PC1/PC4 to VLAN 10, PC2/PC5 to VLAN 20, and PC3/PC6 to VLAN 30.
+### SW1: access ports
 
 ```cisco
 configure terminal
-
 interface range fastEthernet 0/1 , fastEthernet 0/4
  switchport mode access
  switchport access vlan 10
@@ -77,129 +66,58 @@ interface range fastEthernet 0/2 , fastEthernet 0/5
 interface range fastEthernet 0/3 , fastEthernet 0/6
  switchport mode access
  switchport access vlan 30
-
 end
 write memory
 ```
 
----
-
-## 3. Verification
-
-### Check VLANs
+## Verification
 
 ```cisco
 show vlan brief
+show mac address-table
+show interfaces fa0/1 switchport
 ```
 
-Expected VLAN assignments:
+Expected:
 
 ```text
 VLAN 10 → Fa0/1, Fa0/4
 VLAN 20 → Fa0/2, Fa0/5
 VLAN 30 → Fa0/3, Fa0/6
+
+PC1 ping PC4 (192.168.10.2) → success
+PC1 ping PC2 (192.168.10.3) → fail
+PC1 ping 192.168.10.255     → only VLAN 10 hosts reply
 ```
 
-### Check MAC Address Table
+## Fault / Scenario
 
-```cisco
-show mac address-table
+**Inject:** put PC2’s port (Fa0/2) into VLAN 10 by mistake
+
+**Observe:** PC1 gonna reaches PC2. Segmentation failed because VLAN membership is the security boundary
+
+**Fix:** restore Fa0/2 to VLAN 20 and re-test isolation.
+
+```mermaid
+flowchart TB
+    PC1["PC1 VLAN 10"]
+    PC4["PC4 VLAN 10"]
+    PC2["PC2 VLAN 20"]
+    BCAST["VLAN 10 broadcast"]
+
+    PC1 ---|"L2 pass"| PC4
+    PC1 -.->|"no L2 path"| PC2
+    BCAST --> PC4
+    BCAST -.->|"does not flood"| PC2
+
+    style PC1 fill:#4FC3F7,stroke:#0277BD,color:#000
+    style PC4 fill:#4FC3F7,stroke:#0277BD,color:#000
+    style PC2 fill:#FFD54F,stroke:#F57F17,color:#000
+    style BCAST fill:#81C784,stroke:#2E7D32,color:#000
 ```
 
-### Check Access Port Configuration
+Access ports strip tags toward the PC. The switch does the VLAN work. The host receives an untagged frame.
 
-```cisco
-show interfaces fa0/1 switchport
-```
+## Takeaway
 
----
-
-## 4. Connectivity Tests
-
-### Same-VLAN Connectivity
-
-From PC1, test connectivity to PC4:
-
-```bash
-ping 192.168.10.2
-```
-
-Expected:
-
-```text
-PC1 ──> PC4  ✅
-```
-
-Both hosts belong to VLAN 10 and can communicate at Layer 2.
-
-### Inter-VLAN Connectivity
-
-From PC1, test connectivity to PC2:
-
-```bash
-ping 192.168.10.3
-```
-
-Expected:
-
-```text
-PC1 ────> PC2  ❌
-```
-
-PC1 and PC2 belong to different VLANs and no Layer 3 routing is configured.
-
-### Broadcast Test
-
-From PC1, send a VLAN 10 broadcast:
-
-```bash
-ping 192.168.10.255
-```
-
-Use a packet capture to observe the broadcast.
-
-Expected:
-
-```text
-PC1 ──> VLAN 10 Broadcast ──> PC4  ✅
-                         └──> VLAN 20  ❌
-                         └──> VLAN 30  ❌
-```
-
-Only hosts within the same VLAN receive the Layer 2 broadcast.
-
----
-
-## 🔎 Key Verification Commands
-
-```cisco
-show vlan brief
-show mac address-table
-show interfaces fa0/1 switchport
-```
-
----
-
-## 🎯 Lab Objectives
-
-* [x] Create VLANs 10, 20, and 30
-* [x] Configure access ports
-* [x] Assign endpoints to VLANs
-* [x] Test same-VLAN connectivity
-* [x] Test inter-VLAN isolation
-* [x] Observe broadcast-domain boundaries
-* [x] Verify MAC address learning
-* [x] Understand access-port 802.1Q tagging behavior
-
----
-
-## 🧠 5. Lab Notes
-
-Explain:
-
-* Why PC1 and PC4 can communicate while PC1 and PC2 cannot.
-* How VLANs create separate broadcast domains.
-* Why the broadcast from PC1 remains within VLAN 10.
-* Why end hosts do not see an 802.1Q tag when connected through an access port.
-
----
+VLANs split one physical switch into separate broadcast domains. Same VLAN talks. Different VLANs stay isolated until a Layer 3 device is added. Isolation lives in the access-port mapping, so a single wrong `switchport access vlan` is a real outage or a real leak.
