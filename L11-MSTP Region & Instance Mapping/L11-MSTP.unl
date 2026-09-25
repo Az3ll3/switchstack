@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<lab name="L10-MSTP" id="d0f53eaf-c686-49fb-aab2-58802275d565" version="1" scripttimeout="300" lock="0" author="Azelle">
+<lab name="L11-MSTP" id="d0f53eaf-c686-49fb-aab2-58802275d565" version="1" scripttimeout="300" lock="0" author="Azelle">
   <description>MSTP lab</description>
   <topology>
     <nodes>
