@@ -109,4 +109,4 @@ flowchart LR
 
 ## Takeaway
 
-A usable switch has a clean VLAN plan, a management SVI that is up, access ports in the right VLAN, and authenticated remote access. I prove it with `show vlan brief`, `show ip interface brief`, and a ping.
+A usable switch has a clean VLAN plan, a management SVI that is up, access ports in the right VLAN, and authenticated remote access. I prove it with `show vlan brief`, `show ip interface brief`, and a ping

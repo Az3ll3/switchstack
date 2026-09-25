@@ -107,4 +107,4 @@ flowchart TD
 
 ## Takeaway
 
-STP is deterministic: one Root per VLAN, one Designated Port per segment, one Root Port per non-root switch. In production I set Root (and a backup) with priority so Layer 2 design stays intentional.
+STP is deterministic: one Root per VLAN, one Designated Port per segment, one Root Port per non-root switch. In production I set Root (and a backup) with priority so Layer 2 design stays intentional

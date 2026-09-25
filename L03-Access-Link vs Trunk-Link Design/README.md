@@ -100,4 +100,4 @@ flowchart LR
 
 ## Takeaway
 
-If only one VLAN exists today, a trunk is still the right inter-switch choice: voice, users, and management will share that cable later. I prune with `allowed vlan` so the trunk only carries the VLANs the design needs.
+If only one VLAN exists today, a trunk is still the right inter-switch choice: voice, users, and management will share that cable later. I prune with `allowed vlan` so the trunk only carries the VLANs the design needs

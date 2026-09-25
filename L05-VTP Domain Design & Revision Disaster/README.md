@@ -134,4 +134,4 @@ flowchart TD
 
 ## Takeaway
 
-VTP revision is the version of the VLAN database. An empty high-revision switch can delete production VLANs in seconds. I treat VTP as dangerous by default: static trunks, known roles, and I check `show vtp status` before introducing a spare.
+VTP revision is the version of the VLAN database. An empty high-revision switch can delete production VLANs in seconds. I treat VTP as dangerous by default: static trunks, known roles, and I check `show vtp status` before introducing a spare

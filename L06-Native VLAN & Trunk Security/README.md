@@ -120,4 +120,4 @@ flowchart TD
 
 ## Takeaway
 
-Native VLAN must match on both trunk ends. I park native on an unused VLAN and turn DTP off so untagged traffic stays on the parking VLAN.
+Native VLAN must match on both trunk ends. I park native on an unused VLAN and turn DTP off so untagged traffic stays on the parking VLAN

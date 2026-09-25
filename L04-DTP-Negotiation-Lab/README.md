@@ -92,4 +92,4 @@ flowchart TD
 
 ## Takeaway
 
-DTP is convenient and unsafe as a design. Auto/auto stays access. A rogue desirable neighbor can still try to negotiate a trunk. Production trunks I build are static, `nonegotiate`, and VLAN-pruned.
+DTP is convenient and unsafe as a design. Auto/auto stays access. A rogue desirable neighbor can still try to negotiate a trunk. Production trunks I build are static, `nonegotiate`, and VLAN-pruned

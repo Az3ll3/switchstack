@@ -74,4 +74,4 @@ show spanning-tree interface fa0/2 detail
 
 ## Takeaway
 
-STP keeps redundant cables in the topology and blocks the extra path until a failure. I set Root with priority and pick the production uplink with path cost. The leftover risk is SW1 itself: a second distribution switch is the next design step.
+STP keeps redundant cables in the topology and blocks the extra path until a failure. I set Root with priority and pick the production uplink with path cost. The leftover risk is SW1 itself: a second distribution switch is the next design step

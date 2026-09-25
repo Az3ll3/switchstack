@@ -125,4 +125,4 @@ flowchart LR
 
 ## Takeaway
 
-PVST+ is a separate STP instance per VLAN. I place Roots on purpose so redundant trunks carry different VLANs on different active paths. Default priority wastes those links as a single shared tree.
+PVST+ is a separate STP instance per VLAN. I place Roots on purpose so redundant trunks carry different VLANs on different active paths. Default priority wastes those links as a single shared tree

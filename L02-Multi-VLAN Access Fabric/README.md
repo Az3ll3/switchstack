@@ -120,4 +120,4 @@ Access ports strip tags toward the PC. The switch does the VLAN work. The host r
 
 ## Takeaway
 
-VLANs split one physical switch into separate broadcast domains. Same VLAN talks. Different VLANs stay isolated until a Layer 3 device is added. Isolation lives in the access-port mapping, so a single wrong `switchport access vlan` is a real outage or a real leak.
+VLANs split one physical switch into separate broadcast domains. Same VLAN talks. Different VLANs stay isolated until a Layer 3 device is added. Isolation lives in the access-port mapping, so a single wrong `switchport access vlan` is a real outage.

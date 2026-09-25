@@ -84,4 +84,4 @@ flowchart LR
 
 ## Takeaway
 
-Rapid PVST+ fails over with a handshake. PortFast brings hosts up immediately. BPDU Guard kills a rogue on an edge port. Those two features stay on access ports
+Rapid PVST+ fails over with a handshake. PortFast brings hosts up immediately. BPDU Guard kills a rogue on an edge port. Those two features stay on access ports.
