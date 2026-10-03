@@ -44,16 +44,20 @@ Each lab contains its own:
 * Troubleshooting
 * Engineering takeaways
 
-## Ownership
+---
 
 This repository and its original lab work are created and maintained by **Azelle(Wajiha Arif)**.
 
 © 2026 **Azelle**. All rights reserved.
 
-Use, reproduction, modification, redistribution, or commercial use of the original materials requires prior written permission.
-
 See [`LICENSE`](./LICENSE) for the full terms.
 
 ---
 
-**Azelle(Wajiha Arif)** - Network Engineer
+**Azelle(Wajiha Arif)** - Network Engineer 
+
+---
+
+(Made by 💖)
+
+---
