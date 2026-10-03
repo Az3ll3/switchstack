@@ -23,7 +23,6 @@
 - HSRP provides redundant default gateways for all user VLANs.
 - SVIs provide gateway interfaces and inter-VLAN routing.
 
-
 ## **VLAN & IP Addressing Plan**
 
 | VLAN | Name | Subnet | HSRP Active |
