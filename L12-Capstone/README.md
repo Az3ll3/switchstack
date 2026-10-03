@@ -93,4 +93,4 @@ The central engineering objective was to make redundancy operational rather than
 
 **Key takeaway:** Designed and validated a redundant multilayer campus network using customized MSTP load sharing, L2/L3 LACP EtherChannels, HSRP, OSPF, and split-scope DHCP, with emphasis on predictable forwarding, fault isolation, and network availability.
 
- >**Note: This lab was built and tested on EVE-NG, took me a week to complete. The topology file is included in this repository as `L12-Etherchannel & Portchannel.unl`.**
+ >**Note: This lab was built and tested on EVE-NG, took me a week to complete. The topology file is included in this repository as `L12-Enterprise-Campus-Capstone.unl`.**
