@@ -17,11 +17,11 @@
 | **[L09](./L09-Redundant-Uplinks-STP-Priority/)** | Redundant Uplinks & STP Priority Design |
 | **[L10](./L10-RSTP-Edge-Hardening/)**            | RSTP & Edge Hardening                   |
 | **[L11](./L11-MSTP-Region-Instance-Mapping/)**   | MSTP Region & Instance Mapping          |
-| **[L12](./L12-The-Capstone/)**                   | **The Capstone**                        |
+| **[L12](./L12-Etherchannel-HSRP-MST-DHCP/)**     | **L2 & L3 portchannels, HSRP, DHCP, MST**                        |
 
 ## The Capstone
 
-**[→ L12: The Capstone](./L12-The-Capstone/)**
+**[The Capstone](The-Capstone/)**
 
 The final lab brings the switching concepts developed throughout the series into a single enterprise-style topology, combining VLAN segmentation, trunking, EtherChannel, spanning-tree design, redundancy, and Layer 2 control.
 
@@ -54,7 +54,7 @@ See [`LICENSE`](./LICENSE) for the full terms.
 
 ---
 
-**Azelle(Wajiha Arif)** - Network Engineer 
+**Azelle(Wajiha Arif)** - Network Engineer
 
 ---
 
