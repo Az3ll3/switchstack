@@ -17,7 +17,7 @@
 | **[L09](./L09-Redundant-Uplinks-STP-Priority/)** | Redundant Uplinks & STP Priority Design |
 | **[L10](./L10-RSTP-Edge-Hardening/)**            | RSTP & Edge Hardening                   |
 | **[L11](./L11-MSTP-Region-Instance-Mapping/)**   | MSTP Region & Instance Mapping          |
-| **[L12](./L12-Etherchannel-HSRP-MST-DHCP/)**     | **L2 & L3 portchannels, HSRP, DHCP, MST**                        |
+| **[L12](./L12-Etherchannel-HSRP-MST-DHCP/)**     | L2 & L3 portchannels, HSRP, DHCP, MST   |
 
 ## The Capstone
 
