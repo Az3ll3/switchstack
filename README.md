@@ -18,6 +18,7 @@
 | **[L10](./L10-RSTP-Edge-Hardening/)**            | RSTP & Edge Hardening                   |
 | **[L11](./L11-MSTP-Region-Instance-Mapping/)**   | MSTP Region & Instance Mapping          |
 | **[L12](./L12-Etherchannel-HSRP-MST-DHCP/)**     | L2 & L3 portchannels, HSRP, DHCP, MST   |
+| **[L13](./L13-Router-on-a-Stick/)**              | Router-on-a-Stick Inter-VLAN Routing    |
 
 ## The Capstone
 
