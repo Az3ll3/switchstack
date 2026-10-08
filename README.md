@@ -19,6 +19,8 @@
 | **[L11](./L11-MSTP-Region-Instance-Mapping/)**   | MSTP Region & Instance Mapping          |
 | **[L12](./L12-Etherchannel-HSRP-MST-DHCP/)**     | L2 & L3 portchannels, HSRP, DHCP, MST   |
 | **[L13](./L13-Router-on-a-Stick/)**              | Router-on-a-Stick Inter-VLAN Routing    |
+| **[L14](./L14-MLS-Inter-VLAN-Routing/)**         | MLS Inter-VLAN Routing                  |
+| **[L15](./L15-HSRP/)**                           | HSRP Enterprise Redundancy              |
 
 ## The Capstone
 
