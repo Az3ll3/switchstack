@@ -49,18 +49,14 @@ Each lab contains its own:
 
 ---
 
+**Azelle(Wajiha Arif)** - Network Engineer
+
+---
+
 This repository and its original lab work are created and maintained by **Azelle(Wajiha Arif)**.
 
 © 2026 **Azelle**. All rights reserved.
 
 See [`LICENSE`](./LICENSE) for the full terms.
-
----
-
-**Azelle(Wajiha Arif)** - Network Engineer
-
----
-
-(Made by 💖)
 
 ---
