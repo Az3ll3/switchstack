@@ -1,10 +1,10 @@
 # Switching L15: HSRP Failover & Redundant Gateways
 
-A CCNP-level enterprise networking lab demonstrating **HSRP** on Layer 3 switches, redundant default gateways, per-VLAN load sharing, STP alignment, interface/IP SLA tracking, and Layer 2 security.
+Built a lab demonstrating **HSRP** on Layer 3 switches, redundant default gateways, per-VLAN load sharing, STP alignment, interface/IP tracking, and Layer 2 security.
 
 ## Skills
 
-`HSRP` `First Hop Redundancy` `L3 Switching` `STP` `RSTP/PVST+` `VLANs` `802.1Q Trunking` `OSPF` `IP SLA` `Interface Tracking` `Root Guard` `BPDU Guard` `Port Security` `MD5 Authentication` `Failover Testing`
+`HSRP` `First Hop Redundancy` `L3 Switching` `STP` `RSTP/PVST+` `VLANs` `802.1Q Trunking` `OSPF` `Int Tracking` `Interface Tracking` `Root Guard` `BPDU Guard` `Port Security` `MD5 Authentication` `Failover Testing`
 
 ---
 
@@ -30,7 +30,7 @@ A CCNP-level enterprise networking lab demonstrating **HSRP** on Layer 3 switche
 - **SW2** is HSRP Active and STP Root for VLAN 20.
 - **SW3** provides access-layer connectivity for end devices.
 - **R1** provides upstream routing and a loopback used for reachability tracking.
-- HSRP tracking monitors both the physical uplink and IP SLA reachability.
+- HSRP tracking monitors the physical uplink reachability.
 - OSPF provides routing between the Layer 3 switches and upstream router.
 
 ---
@@ -76,7 +76,6 @@ This aligns the **HSRP Active switch with the STP Root** for each VLAN, preventi
 Each Layer 3 switch tracks:
 
 - Physical uplink state using interface tracking
-- Upstream reachability using IP SLA
 
 For example, SW1 starts with priority `110` for VLAN 10.
 
