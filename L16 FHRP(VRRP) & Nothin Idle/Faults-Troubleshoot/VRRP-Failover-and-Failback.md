@@ -18,9 +18,16 @@ I **failed DS1 on purpose** to prove the design survives a device loss and recov
 
 ## Evidence
 
-| Failover: DS1 down, DS2 Master | Failback: DS1 back, Master restored |
-| :---: | :---: |
-| ![Failover](../Faults-evidence/Redundancy.png) | ![Failback](../Faults-evidence/TRAFFIC-FLOW.png) |
+<table>
+  <tr>
+    <td align="center"><img src="../Faults-evidence/Redundancy.png" width="450"></td>
+    <td align="center"><img src="../Faults-evidence/TRAFFIC-FLOW.png" width="450"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Failover</b><br>DS1 down, DS2 Master</td>
+    <td align="center"><b>Failback</b><br>DS1 back, Master restored</td>
+  </tr>
+</table>
 
 ---
 
