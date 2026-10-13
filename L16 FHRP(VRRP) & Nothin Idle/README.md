@@ -4,7 +4,7 @@
 
 ## Objective
 
-Design a campus network where traffic is deliberately split across both distribution switches instead of leaving one idle as a standby. VLAN 20 and VLAN 30 each get their own primary path, and each fails over to the other path if something dies.
+Design a campus network where traffic is deliberately split across both distribution switches instead of leaving one idle as a standby. VLAN 20 and VLAN 30 each get their own primary path, and each fails over to the other path if something dies
 
 ## Topology
 
