@@ -44,22 +44,22 @@ Design a campus network where traffic is deliberately split across both distribu
 
 | Mechanism | Setting | Purpose |
 | --- | --- | --- |
-| MSTP | I1 (VLAN 20) root D-SW3, I2 (VLAN 30) root D-SW4 | Each VLAN uses one uplink path |
-| VRRP | Group 2 (VLAN 20) Master D-SW3, group 3 (VLAN 30) Master D-SW4 | Gateway on the same switch as the STP root |
-| DHCP | Split scope, D-SW3 hands out lower half, D-SW4 upper half | Both switches serve clients |
-| Link optimization | Routed uplinks to core, interlink only carries cross-traffic | Keeps Po12 light |
+| MSTP | I1 (VLAN 20) root DS1, I2 (VLAN 30) root DS2 | Each VLAN uses one uplink path |
+| VRRP | Group 2 (VLAN 20) Master DS1 , group 3 (VLAN 30) Master DS2 | Gateway on the same switch as the STP root |
+| DHCP | Split scope, DS1 hands out lower half, DS2 upper half | Both switches serve clients |
+| Link optimization | Routed uplinks to core, interlink only carries cross-traffic | Keeps Po1   light |
 
 ---
 
 ## IP addressing
 
-| VLAN | Subnet | D-SW3 SVI | D-SW4 SVI | VIP | Master |
+| VLAN | Subnet | DS1 SVI | DS2 SVI | VIP | Master |
 | --- | --- | --- | --- | --- | --- |
-| 20 | 192.168.10.0/26 | .2 | .3 | .1 | D-SW3 |
-| 30 | 192.168.10.64/26 | .66 | .67 | .65 | D-SW4 |
-| 10 | 192.168.10.128/27 | .130 | .131 | none | D-SW3 |
+| 20 | 192.168.10.0/26 | .2 | .3 | .1 | DS1 |
+| 30 | 192.168.10.64/26 | .66 | .67 | .65 | DS2 |
+| 10 | 192.168.10.128/27 | .130 | .131 | none | DS1 |
 
-Core links: `192.168.10.240/30` (C-SW to D-SW3) and `192.168.10.244/30` (C-SW to D-SW4).
+Core links: `192.168.10.240/30` (C-SW to DS1) and `192.168.10.244/30` (C-SW to DS2).
 
 ---
 
