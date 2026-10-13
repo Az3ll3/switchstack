@@ -2,7 +2,7 @@
 <lab name="L16-ENCOR-With-VRRP" id="90382a3e-c684-44f5-85a2-6cb35a5052ee" version="1" scripttimeout="300" lock="0" author="Eng. Azelle">
   <description>Build a dual-distribution campus on a single 192.168.10.0/24 block. VLAN 20 and VLAN 30 each get their own VRRP
 group whose Master is also the MST root for that VLAN, DHCP is split between both distribution switches so new devices
-still get an address if one fails, and the core does NAT/PAT to the outside. Covers VRRP in full: VRID, priority, preempt
+still get an address if one fails. Covers VRRP in full: VRID, priority, preempt
 delay, timers, tracking, authentication, virtual MAC and Master Down interval.</description>
   <topology>
     <nodes>
