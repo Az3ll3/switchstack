@@ -13,7 +13,7 @@ Design a campus network where traffic is deliberately split across both distribu
 
 ---
 
-## 🛠 Technologies & Skills
+## Technologies & Skills
 
 **Protocols & Features**
 `MSTP` · `VRRP` · `DHCP` · `EtherChannel` · `802.1Q Trunking` · `Native VLAN` · `VLAN Pruning` · `Inter-VLAN Routing` · `STP Root & Priority Tuning` · `VRRP Preemption`
