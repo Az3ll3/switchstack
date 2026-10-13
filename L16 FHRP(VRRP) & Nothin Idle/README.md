@@ -15,13 +15,17 @@ Design a campus network where traffic is deliberately split across both distribu
 
 ## Technologies & Skills
 
-**Protocols & Features**
+>**Protocols & Features**
 `MSTP` · `VRRP` · `DHCP` · `EtherChannel` · `802.1Q Trunking` · `Native VLAN` · `VLAN Pruning` · `Inter-VLAN Routing` · `STP Root & Priority Tuning` · `VRRP Preemption`
 
-**Platform & Tooling**
+---
+
+>**Platform & Tooling**
 `Cisco IOL` · `EVE-NG` · `Cisco CLI` · `Git / GitHub` · `Markdown Documentation`
 
-**Engineering Skills**
+---
+
+>**Engineering Skills**
 `Traffic Engineering` · `Load Sharing` · `Full Resource Utilization` · `High Availability` · `Redundancy & Fast Failover` · `L2/L3 Path Alignment` · `Fault Injection` · `Troubleshooting` · `Network Design & Documentation`
 
 ---
