@@ -1,6 +1,6 @@
 # SwitchStack
 
-> A hands-on enterprise switching lab series built from basic switch deployment to an integrated enterprise switching capstone, each lab builds on the previous one through practical implementation, failure scenarios, and verification.
+> A hands-on enterprise switching lab series built from basic switch deployment to an integrated enterprise switching capstone, each lab builds through practical implementation, failure scenarios, and verification.
 
 ## Labs
 
