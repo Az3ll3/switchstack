@@ -1,12 +1,12 @@
 # SwitchStack
 
-> A hands-on enterprise switching lab series built from basic switch deployment to an integrated enterprise switching capstone, each lab builds through practical implementation, failure scenarios, and verification.
+> A hands-on enterprise switching lab series built from basic switch deployment to an integrated enterprise switching capstone, each lab builds on the previous one through practical implementation, failure scenarios, and verification.
 
 ## Labs
 
 | Lab                                              | Focus                                   |
 | ------------------------------------------------ | --------------------------------------- |
-| **[L01](./L01-Switch-Zero-Touch-Deployment/)**   | Switch Zero-Touch Deployment            |
+| **[L01](./L01-Swtich-Zero-Touch-deployment/)**   | Switch Zero-Touch Deployment            |
 | **[L02](./L02-Multi-VLAN-Access-Fabric/)**       | Multi-VLAN Access Fabric                |
 | **[L03](./L03-Access-vs-Trunk-Link-Design/)**    | Access vs Trunk Link Design             |
 | **[L04](./L04-DTP-Negotiation/)**                | DTP Negotiation                         |
@@ -21,12 +21,7 @@
 | **[L13](./L13-Router-on-a-Stick/)**              | Router-on-a-Stick Inter-VLAN Routing    |
 | **[L14](./L14-MLS-Inter-VLAN-Routing/)**         | MLS Inter-VLAN Routing                  |
 | **[L15](./L15-HSRP/)**                           | HSRP Enterprise Redundancy              |
-
-## The Capstone
-
-**[The Capstone](The-Capstone/)**
-
-The final lab brings the switching concepts developed throughout the series into a single enterprise-style topology, combining VLAN segmentation, trunking, EtherChannel, spanning-tree design, redundancy, and Layer 2 control.
+| **[L16](./L16-Capstone-with-VRRP/)**             | VRRP ENCOR redundancy                   |
 
 ## Lab Environment
 
