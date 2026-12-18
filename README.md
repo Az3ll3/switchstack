@@ -6,7 +6,7 @@
 
 | Lab                                              | Focus                                   |
 | ------------------------------------------------ | --------------------------------------- |
-| **[L01](./L01-Swtich-Zero-Touch-deployment/)**   | Switch Zero-Touch Deployment            |
+| **[L01](./L01-Switch-Zero-Touch-Deployment/)**   | Switch Zero-Touch Deployment            |
 | **[L02](./L02-Multi-VLAN-Access-Fabric/)**       | Multi-VLAN Access Fabric                |
 | **[L03](./L03-Access-vs-Trunk-Link-Design/)**    | Access vs Trunk Link Design             |
 | **[L04](./L04-DTP-Negotiation/)**                | DTP Negotiation                         |
